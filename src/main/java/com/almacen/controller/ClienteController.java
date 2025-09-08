@@ -14,7 +14,6 @@ import com.almacen.entity.Cliente;
 import com.almacen.respose.ApiResponse;
 import com.almacen.service.ClienteService;
 
-
 import jakarta.validation.Valid;
 
 @CrossOrigin(origins = "http://localhost:3000")
@@ -37,7 +36,7 @@ public class ClienteController {
 			return ResponseEntity.ok(new ApiResponse<>("Cliente creado correctamente.", HttpStatus.OK.value(), creado));
 		} catch (Exception e) {
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-				    .body(new ApiResponse<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value(), null));
+					.body(new ApiResponse<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR.value(), null));
 		}
 	}
 
@@ -68,8 +67,8 @@ public class ClienteController {
 			String errorMsg = bindingResult.getFieldError().getDefaultMessage();
 			return ResponseEntity.badRequest().body(new ApiResponse<>(errorMsg, HttpStatus.BAD_REQUEST.value(), null));
 		}
-		
-		Cliente actualizado = clienteService.actualizar(id,request);
+
+		Cliente actualizado = clienteService.actualizar(id, request);
 		if (actualizado != null) {
 			return ResponseEntity.ok(new ApiResponse<>("Cliente actualizado.", HttpStatus.OK.value(), actualizado));
 		} else {
